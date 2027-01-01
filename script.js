@@ -9,13 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // 메인 세트 (Radio)
     const selectedRadio = form.querySelector('input[name="mainSet"]:checked');
     if (selectedRadio) {
-      total += parseInt(selectedRadio.value);
+      total += parseInt(selectedRadio.value, 10) || 0;
     }
 
     // 추가 옵션 (Checkbox)
     const checkedBoxes = form.querySelectorAll('input[type="checkbox"]:checked');
     checkedBoxes.forEach(box => {
-      total += parseInt(box.value);
+      total += parseInt(box.value, 10) || 0;
     });
 
     // 천단위 콤마 생성
@@ -25,7 +25,42 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('change', calculateTotal);
 });
 
-// 선택한 옵션 견적 요약 복사 (iframe 완벽 호환 UI 방식)
+// 클립보드 복사 헬퍼 (iframe / 구형 환경 폴백 포함)
+function copyTextToClipboard(text, onSuccess, onFail) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(onSuccess)
+      .catch(() => fallbackCopy(text, onSuccess, onFail));
+  } else {
+    fallbackCopy(text, onSuccess, onFail);
+  }
+}
+
+function fallbackCopy(text, onSuccess, onFail) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    const successful = document.execCommand('copy');
+    if (successful) {
+      onSuccess();
+    } else {
+      onFail();
+    }
+  } catch (err) {
+    console.error('클립보드 복사 오류:', err);
+    onFail();
+  } finally {
+    document.body.removeChild(textarea);
+  }
+}
+
+// 선택한 옵션 견적 요약 즉시 복사
 function copyOrderSummary() {
   const form = document.getElementById('calculatorForm');
   const selectedRadio = form.querySelector('input[name="mainSet"]:checked');
@@ -39,41 +74,23 @@ function copyOrderSummary() {
 
   let text = `[ 유칼 작가 커미션 견적 요약 ]\n`;
   if (selectedRadio) {
-    text += `- 오마카세 ${selectedRadio.dataset.name} (+100,000원)\n`;
+    const mainPrice = parseInt(selectedRadio.value, 10) || 0;
+    text += `- 오마카세 ${selectedRadio.dataset.name} (+${mainPrice.toLocaleString()}원)\n`;
   }
   if (checkedBoxes.length > 0) {
     text += `- 추가 옵션:\n`;
     checkedBoxes.forEach(box => {
-      text += `  * ${box.dataset.name} (+${parseInt(box.value).toLocaleString()}원)\n`;
+      const optPrice = parseInt(box.value, 10) || 0;
+      text += `  * ${box.dataset.name} (+${optPrice.toLocaleString()}원)\n`;
     });
   }
   text += `------------------------\n총 예상 금액: ${totalPrice}`;
 
-  // 1. 기존에 만들어둔 임시 박스가 있다면 제거
-  let existingBox = document.getElementById('copyMessageBox');
-  if (existingBox) {
-    existingBox.remove();
-  }
-
-  // 2. 사용자에게 직접 보여줄 텍스트 영역 생성 (iframe 제한 우회)
-  const container = document.createElement('div');
-  container.id = 'copyMessageBox';
-  container.style.cssText = 'margin-top: 10px; padding: 10px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 5px;';
-  
-  container.innerHTML = `
-    <p style="margin: 0 0 5px 0; font-size: 12px; color: #555;">아래 박스 안의 텍스트를 복사(Ctrl+C)해 주세요!</p>
-    <textarea id="copyTargetArea" style="width: 100%; height: 80px; padding: 8px; font-size: 12px; resize: none;" readonly>${text}</textarea>
-  `;
-
-  // 계산기 폼 바로 아래에 추가
-  form.appendChild(container);
-
-  // 3. 텍스트 자동 선택
-  const targetArea = document.getElementById('copyTargetArea');
-  targetArea.select();
-  targetArea.setSelectionRange(0, targetArea.value.length); // 모바일/PC 호환
-
-  alert('견적 내용이 생성되었습니다. 아래 나타난 박스에서 복사해 주세요!');
+  copyTextToClipboard(
+    text,
+    () => alert('선택하신 견적 요약이 클립보드에 복사되었습니다!'),
+    () => alert('복사에 실패했습니다. 브라우저 권한을 확인해 주세요.')
+  );
 }
 
 // 포트폴리오 필터링 기능
@@ -92,7 +109,7 @@ function filterPortfolio(category, element) {
   });
 }
 
-// 신청서 양식 복사 기능 (대체 호환 코드)
+// 신청서 양식 복사 기능
 function copyApplicationForm() {
   const set = document.getElementById('f_set').value || '(미입력)';
   const ch = document.getElementById('f_ch').value || '(미입력)';
@@ -107,25 +124,11 @@ function copyApplicationForm() {
 5. 기타 요청 및 질문: ${qa}
 ----------------------------------------`;
 
-  // 임시 textarea 요소를 생성하여 복사 수행 (file:// 환경 우회)
-  const textarea = document.createElement('textarea');
-  textarea.value = formText;
-  document.body.appendChild(textarea);
-  textarea.select();
-  
-  try {
-    const successful = document.execCommand('copy');
-    if (successful) {
-      alert('작성하신 신청서 내용이 클립보드에 복사되었습니다.');
-    } else {
-      alert('복사에 실패했습니다. 직접 드래그해서 복사해주세요.');
-    }
-  } catch (err) {
-    console.error('클립보드 복사 오류:', err);
-    alert('이 브라우저 환경에서는 자동 복사가 지원되지 않습니다.');
-  }
-  
-  document.body.removeChild(textarea);
+  copyTextToClipboard(
+    formText,
+    () => alert('작성하신 신청서 내용이 클립보드에 복사되었습니다.'),
+    () => alert('복사에 실패했습니다. 직접 드래그해서 복사해주세요.')
+  );
 }
 
 // ==========================================
@@ -137,7 +140,6 @@ function openModal(cardElement) {
   const modalTitle = document.getElementById('modalTitle');
   const modalDesc = document.getElementById('modalDesc');
 
-  // 카드 내부 요소 추출
   const img = cardElement.querySelector('.pf-img-box img');
   const title = cardElement.querySelector('.pf-title');
   const desc = cardElement.querySelector('.pf-desc');
@@ -147,16 +149,15 @@ function openModal(cardElement) {
   if (desc) modalDesc.textContent = desc.textContent;
 
   modal.classList.add('show');
-  document.body.style.overflow = 'hidden'; // 배경 스크롤 방지
+  document.body.style.overflow = 'hidden';
 }
 
 function closeModal(event) {
   const modal = document.getElementById('imageModal');
   modal.classList.remove('show');
-  document.body.style.overflow = 'auto'; // 스크롤 원복
+  document.body.style.overflow = 'auto';
 }
 
-// Esc 키 입력 시 팝업 닫기
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeModal();
