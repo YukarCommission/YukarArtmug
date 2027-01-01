@@ -680,6 +680,22 @@ body {
 
 /* 반응형 모바일 */
 @media (max-width: 600px) {
-  .benefits-grid, .process-steps { grid-template-columns: 1fr; }
-  .total-bar { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .benefits-grid, .process-steps {
+    grid-template-columns: repeat(2, 1fr); /* 4줄로 쌓이지 않고 2x2로 배치해 높이 절약 */
+  }
+  .total-bar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .card {
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+  .hero-section {
+    padding: 24px 0 16px;
+  }
+  .faq-item {
+    padding: 10px 0;
+  }
 }
