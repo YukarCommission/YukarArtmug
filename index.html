@@ -162,148 +162,118 @@
 
     <section id="portfolio" class="card">
   <h2 class="section-title"><i class="fa-solid fa-photo-film"></i> PORTFOLIO</h2>
-  
-  <!-- <div class="tab-buttons">
-    <button class="tab-btn active" onclick="filterPortfolio('all', this)">전체</button>
-    <button class="tab-btn" onclick="filterPortfolio('complete', this)">완성작</button>
-    <button class="tab-btn" onclick="filterPortfolio('face', this)">성형</button>
-    <button class="tab-btn" onclick="filterPortfolio('eye', this)">뽀잉눈</button>
-    <button class="tab-btn" onclick="filterPortfolio('physics', this)">물리/Magica</button>
-  </div> -->
 
-  <div class="portfolio-grid" id="portfolioGrid">
-    
-    <!-- 1. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/솜양.png" alt="솜양님 완성작">
-          <span class="pf-badge">완성작</span>
+  <div class="slider-wrapper">
+    <button type="button" class="slider-btn prev" onclick="moveSlide(-1)" aria-label="이전 사진">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="slider-viewport">
+      <div class="slider-track" id="portfolioTrack">
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/솜양.png" alt="솜양님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">솜양님</h3>
+          </div>
         </div>
-        <div class="pf-info">
-          <h3 class="pf-title">솜양님</h3>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/박라현.png" alt="박라현님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">박라현님</h3>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/포악_밤.png" alt="포악님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">포악님</h3>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/순령.png" alt="순령님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">순령님</h3>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/야누_Day.png" alt="야누님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">야누님</h3>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/베르.png" alt="베르님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">베르님</h3>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/한이오님_낮.png" alt="한이오님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">한이오님</h3>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/최링_Night.png" alt="최링님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">최링님</h3>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-box">
+            <img src="img/파멜.png" alt="파멜님 완성작">
+            <span class="pf-badge">완성작</span>
+          </div>
+          <div class="slide-info">
+            <h3 class="pf-title">파멜님</h3>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 2. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/박라현.png" alt="박라현님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">박라현님</h3>
-        </div>
-      </div>
-    </div>
+    <button type="button" class="slider-btn next" onclick="moveSlide(1)" aria-label="다음 사진">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
 
-
-    <!-- 3. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/포악_밤.png" alt="포악님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">포악님</h3>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/순령.png" alt="순령님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">순령님</h3>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/야누_Day.png" alt="야누님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">야누님</h3>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/베르.png" alt="베르님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">베르님</h3>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/한이오님_낮.png" alt="한이오님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">한이오님</h3>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/최링_Night.png" alt="최링님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">최링님</h3>
-        </div>
-      </div>
-    </div>
-
-    <!-- 9. 완성작 -->
-    <div class="pf-item complete">
-      <div class="pf-card" onclick="openModal(this)">
-        <div class="pf-img-box">
-          <img src="img/파멜.png" alt="파멜님 완성작">
-          <span class="pf-badge">완성작</span>
-        </div>
-        <div class="pf-info">
-          <h3 class="pf-title">파멜님</h3>
-        </div>
-      </div>
-    </div>
-    
+  <!-- 하단 페이지 표시 및 점(Indicator) -->
+  <div class="slider-footer">
+    <span id="sliderCounter" class="slider-counter">1 / 9</span>
+    <div class="slider-dots" id="sliderDots"></div>
   </div>
 </section>
-<!-- 라이트박스 팝업 (이미지 확대 보기) -->
-<div id="imageModal" class="modal" onclick="closeModal(event)">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <button class="modal-close" onclick="closeModal(event)"><i class="fa-solid fa-xmark"></i></button>
-    <img id="modalImage" src="" alt="포트폴리오 확대 이미지">
-    <div class="modal-caption">
-      <h3 id="modalTitle"></h3>
-      <p id="modalDesc"></p>
-    </div>
-  </div>
-</div>
+
 
     <!-- 작업 순서 -->
     <section id="process" class="card">

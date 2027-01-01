@@ -93,21 +93,7 @@ function copyOrderSummary() {
   );
 }
 
-// 포트폴리오 필터링 기능
-function filterPortfolio(category, element) {
-  const buttons = document.querySelectorAll('.tab-btn');
-  buttons.forEach(btn => btn.classList.remove('active'));
-  element.classList.add('active');
 
-  const items = document.querySelectorAll('.pf-item');
-  items.forEach(item => {
-    if (category === 'all' || item.classList.contains(category)) {
-      item.style.display = 'block';
-    } else {
-      item.style.display = 'none';
-    }
-  });
-}
 
 // 신청서 양식 복사 기능
 function copyApplicationForm() {
@@ -131,41 +117,64 @@ function copyApplicationForm() {
   );
 }
 
-// ==========================================
-// 라이트박스 팝업 제어 로직
-// ==========================================
-function openModal(cardElement) {
-  const modal = document.getElementById('imageModal');
-  const modalImg = document.getElementById('modalImage');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalDesc = document.getElementById('modalDesc');
 
-  const img = cardElement.querySelector('.pf-img-box img');
-  const title = cardElement.querySelector('.pf-title');
-  const desc = cardElement.querySelector('.pf-desc');
-
-  if (img) modalImg.src = img.src;
-  if (title) modalTitle.textContent = title.textContent;
-  if (desc) modalDesc.textContent = desc.textContent;
-
-  modal.classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal(event) {
-  const modal = document.getElementById('imageModal');
-  modal.classList.remove('show');
-  document.body.style.overflow = 'auto';
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeModal();
-  }
-});
 
 // FAQ 아코디언 토글
 function toggleFaq(element) {
   const parent = element.parentElement;
   parent.classList.toggle('open');
 }
+// ==========================================
+// 포트폴리오 슬라이더 제어 로직
+// ==========================================
+let currentSlide = 0;
+
+function updateSlider() {
+  const track = document.getElementById('portfolioTrack');
+  const counter = document.getElementById('sliderCounter');
+  const dots = document.querySelectorAll('.slider-dot');
+  if (!track) return;
+
+  const totalSlides = track.children.length;
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+  if (counter) {
+    counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.classList.toggle('active', idx === currentSlide);
+  });
+}
+
+function moveSlide(step) {
+  const track = document.getElementById('portfolioTrack');
+  if (!track) return;
+
+  const totalSlides = track.children.length;
+  currentSlide = (currentSlide + step + totalSlides) % totalSlides;
+  updateSlider();
+}
+
+function goToSlide(index) {
+  currentSlide = index;
+  updateSlider();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const track = document.getElementById('portfolioTrack');
+  const dotsContainer = document.getElementById('sliderDots');
+  if (!track || !dotsContainer) return;
+
+  const totalSlides = track.children.length;
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = i === 0 ? 'slider-dot active' : 'slider-dot';
+    dot.setAttribute('aria-label', `${i + 1}번 사진 보기`);
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  }
+
+  updateSlider();
+});
