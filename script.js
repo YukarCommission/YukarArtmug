@@ -169,4 +169,3 @@ function toggleFaq(element) {
   const parent = element.parentElement;
   parent.classList.toggle('open');
 }
-
