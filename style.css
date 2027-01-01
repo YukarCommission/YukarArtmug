@@ -16,7 +16,6 @@
   padding: 0;
 }
 
-
 body {
   background-color: var(--bg-color);
   color: var(--text-main);
@@ -385,9 +384,9 @@ body {
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(8px);
   z-index: 9999;
-  align-items: center;
+  align-items: flex-start; /* 중앙 대신 위쪽 기준 */
   justify-content: center;
-  padding: 20px;
+  padding: 5vh 20px 20px; /* 원하는 만큼 위쪽 위치 조절 */
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -400,8 +399,8 @@ body {
 .modal-content {
   position: relative;
   width: min(92vw, 960px);
-  max-height: 88vh;
-  margin-top: var(--modal-offset-y, 0px);
+  max-height: 82vh;
+  margin-top: 0;
   background: #181a24;
   border-radius: 16px;
   border: 1px solid #2f3542;
