@@ -169,3 +169,69 @@ function toggleFaq(element) {
   const parent = element.parentElement;
   parent.classList.toggle('open');
 }
+
+function getIframeCenterOffset() {
+  const modal = document.getElementById('imageModal');
+  if (!modal) return 0;
+
+  // 단독 페이지로 열렸을 때는 fixed 중앙 정렬 그대로 사용
+  if (window.self === window.top) return 0;
+
+  try {
+    // 같은 출처일 때만 부모 스크롤/뷰포트 계산 가능
+    const frameEl = window.frameElement;
+    if (frameEl && window.parent) {
+      const parentRect = frameEl.getBoundingClientRect();
+      const visibleTop = Math.max(0, -parentRect.top);
+      const visibleHeight = Math.min(window.parent.innerHeight, window.innerHeight);
+      const modalCenter = modal.getBoundingClientRect().height / 2;
+      return visibleTop + visibleHeight / 2 - modal.clientHeight / 2;
+    }
+  } catch (e) {
+    // 크로스 오리진 iframe(아트머그 등)은 아래 폴백으로 처리
+  }
+
+  // 크로스 오리진 폴백: 현재 iframe 영역 내 세로 중앙 보정
+  const rect = modal.getBoundingClientRect();
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  return Math.max(0, (viewportHeight - rect.height) * 0.15 - rect.top * 0);
+}
+
+function openModal(cardElement) {
+  const modal = document.getElementById('imageModal');
+  const modalContent = modal.querySelector('.modal-content');
+  const modalImg = document.getElementById('modalImage');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+
+  const img = cardElement.querySelector('.pf-img-box img');
+  const title = cardElement.querySelector('.pf-title');
+  const desc = cardElement.querySelector('.pf-desc');
+
+  if (img) modalImg.src = img.src;
+  if (title) modalTitle.textContent = title.textContent;
+  if (desc) modalDesc.textContent = desc.textContent || '';
+
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  requestAnimationFrame(() => {
+    const offsetY = getIframeCenterOffset();
+    if (modalContent) {
+      modalContent.style.setProperty('--modal-offset-y', `${offsetY}px`);
+    }
+  });
+}
+
+function closeModal(event) {
+  if (event && event.target && event.currentTarget && event.target !== event.currentTarget) {
+    return;
+  }
+  const modal = document.getElementById('imageModal');
+  const modalContent = modal.querySelector('.modal-content');
+  modal.classList.remove('show');
+  if (modalContent) {
+    modalContent.style.setProperty('--modal-offset-y', '0px');
+  }
+  document.body.style.overflow = 'auto';
+}
